@@ -621,6 +621,16 @@ bytes. They cannot verify `source_raw_sha256`, recover the private source, or
 independently replay the raw-to-sanitized transformation without `RAW_PRIVATE`
 and the owner-only redaction inputs.
 
+## Companion LLM FinOps Empirical Series
+
+This repository is part of an open, evidence-bounded LLM FinOps benchmark series separating local token heuristics from measured usage, calculated API costs, and execution failure modes:
+
+| Repository | FinOps question | Scope & evidence boundary |
+|---|---|---|
+| [`hyeonsangjeon/when-reasoning-pays-off`](https://github.com/hyeonsangjeon/when-reasoning-pays-off) | When do extra reasoning and output tokens pay off versus waste spend? | Companion reasoning-budget benchmark (see this repository's README for measured conditions and limits). |
+| [`hyeonsangjeon/prompt-compression-billing-bench`](https://github.com/hyeonsangjeon/prompt-compression-billing-bench) | Why do local prompt-token reductions not map 1:1 to lower LLM API bills? | 26 Terminal-Bench 2.1 tasks × 4 conditions (104 graded runs, `gpt-5.4`, 1 run/condition; calculated API cost, not reconciled invoices), zero-valid follow-up records preserved, analytical 10:1 cache break-even `r*(h) = 0.90h`, and zero-key `make eval` offline verification with OTel/Langfuse export (`measured_billed=not_measured`). |
+| [`hyeonsangjeon/foundry-cost-aware-model-routing`](https://github.com/hyeonsangjeon/foundry-cost-aware-model-routing) | How do you cap spend before dispatch and cascade local Ollama/MLX to frontier models? | Drop-in OpenAI-compatible local proxy, pre-call spending limits, tamper-evident hash-chained cost ledger, and measured Azure AI Foundry routing track. |
+
 ## Contributing, governance, security
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to file issues and PRs.
